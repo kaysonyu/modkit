@@ -1,0 +1,42 @@
+[project]
+name = "modkit"
+version = "0.1.0"
+description = "A collection of utilities for model training, inference, and analysis"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0.0",
+    "safetensors>=0.4.0",
+    "numpy>=1.24.0",
+    "rich>=13.0.0",
+    "click>=8.0.0",
+    "tabulate>=0.9.0",
+    "packaging>=21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "ruff>=0.1.0",
+]
+gguf = [
+    "gguf>=0.6.0",
+]
+
+[project.scripts]
+modkit = "modkit.cli:main"
+mkit-weights = "modkit.weights.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/modkit"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
